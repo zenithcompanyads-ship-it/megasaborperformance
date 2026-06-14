@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Megassabor — Posicionamento & Tráfego</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1014;
+    --paper:#fbf7f3;
+    --paper-2:#f3ebe4;
+    --magenta:#d4145a;
+    --magenta-deep:#a30e44;
+    --plum:#5b1840;
+    --amber:#f0a830;
+    --amber-soft:#f8d9a0;
+    --cream:#fff4e6;
+    --line:#e4d6cb;
+    --muted:#7a6a62;
+    --choc:#3a221c;
+    --mint:#bfe06a;
+    --display:"Fraunces",Georgia,serif;
+    --body:"Outfit",system-ui,sans-serif;
+    --mono:"JetBrains Mono",monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+  .narrow{max-width:780px}
+
+  /* ---------- type ---------- */
+  h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.05;letter-spacing:-.02em}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--magenta);
+    font-weight:500;
+  }
+  .lead{font-size:clamp(18px,2.2vw,21px);color:var(--ink);line-height:1.55}
+  p{color:#2c1d22}
+  .muted{color:var(--muted)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding:120px 0 90px;
+    background:
+      radial-gradient(120% 80% at 85% -10%, rgba(240,168,48,.22), transparent 55%),
+      radial-gradient(90% 70% at 0% 0%, rgba(212,20,90,.14), transparent 50%),
+      var(--paper);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);
+  }
+  .brandmark{
+    display:flex;align-items:center;gap:12px;margin-bottom:54px;
+  }
+  .brandmark .y{
+    font-family:var(--display);font-weight:900;font-size:26px;
+    color:var(--magenta);line-height:1;letter-spacing:-.04em;
+  }
+  .brandmark .n{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .hero h1{
+    font-size:clamp(40px,6.4vw,76px);
+    font-weight:600;
+    max-width:15ch;
+    margin:18px 0 28px;
+  }
+  .hero h1 em{font-style:normal;color:var(--magenta);position:relative}
+  .hero h1 em::after{
+    content:"";position:absolute;left:0;right:0;bottom:.08em;height:.10em;
+    background:var(--amber);opacity:.55;border-radius:2px;
+  }
+  .hero .lead{max-width:54ch}
+  .docmeta{
+    display:flex;flex-wrap:wrap;gap:30px;margin-top:48px;
+    padding-top:26px;border-top:1px solid var(--line);
+  }
+  .docmeta div{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted)}
+  .docmeta strong{display:block;font-family:var(--body);font-weight:600;font-size:14px;color:var(--ink);letter-spacing:0;margin-top:3px}
+
+  /* ---------- section frame ---------- */
+  section{padding:76px 0;position:relative}
+  .sec-head{margin-bottom:40px}
+  .sec-head .eyebrow{display:block;margin-bottom:16px}
+  .sec-head h2{font-size:clamp(28px,4vw,44px);max-width:20ch}
+  .sec-head .sub{margin-top:16px;font-size:18px;color:var(--muted);max-width:56ch;line-height:1.5}
+  .index{font-family:var(--mono);font-size:12px;color:var(--magenta);letter-spacing:.1em}
+
+  .alt{background:linear-gradient(180deg,var(--paper-2),var(--paper))}
+  .dark{
+    background:
+      radial-gradient(100% 90% at 100% 0%, rgba(212,20,90,.30), transparent 55%),
+      radial-gradient(80% 80% at 0% 100%, rgba(240,168,48,.16), transparent 50%),
+      var(--plum);
+    color:#f7ece4;
+  }
+  .dark h2,.dark h3{color:#fff}
+  .dark p{color:#e9d8d0}
+  .dark .eyebrow{color:var(--amber)}
+  .dark .muted{color:#c9aeb9}
+
+  /* ---------- stat strip ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;
+  }
+  .stat{padding:30px 26px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:none}
+  .stat .num{font-family:var(--display);font-weight:600;font-size:clamp(30px,4vw,42px);color:var(--magenta);line-height:1;letter-spacing:-.03em}
+  .stat .lbl{margin-top:10px;font-size:13.5px;color:var(--muted);line-height:1.4}
+  .stat .src{margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#b3a299}
+
+  /* ---------- prose blocks ---------- */
+  .prose p{font-size:17px;margin-bottom:20px;max-width:68ch}
+  .prose p:last-child{margin-bottom:0}
+  .pullquote{
+    font-family:var(--display);font-weight:500;font-size:clamp(22px,3vw,30px);
+    line-height:1.25;color:var(--plum);margin:36px 0;max-width:24ch;letter-spacing:-.01em;
+  }
+  .dark .pullquote{color:#fff}
+
+  /* ---------- diagnosis cards ---------- */
+  .diag{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .dcard{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;
+    position:relative;
+  }
+  .dcard .tag{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--magenta);font-weight:500}
+  .dcard h3{font-size:20px;margin:14px 0 10px;letter-spacing:-.01em}
+  .dcard p{font-size:15px;color:#4a3a35}
+  .dcard .metric{
+    margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);
+    font-family:var(--mono);font-size:13px;color:var(--plum);
+  }
+
+  /* ---------- versus bar ---------- */
+  .versus{background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px 32px;margin-top:34px}
+  .vrow{display:grid;grid-template-columns:160px 1fr 90px;align-items:center;gap:18px;padding:14px 0}
+  .vrow+.vrow{border-top:1px solid var(--line)}
+  .vname{font-weight:600;font-size:15px}
+  .vname small{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);font-weight:400;letter-spacing:.06em;margin-top:2px}
+  .vtrack{height:14px;background:var(--paper-2);border-radius:8px;overflow:hidden}
+  .vfill{height:100%;border-radius:8px}
+  .vval{font-family:var(--mono);font-size:14px;font-weight:500;text-align:right;color:var(--ink)}
+
+  /* ---------- method / pillars ---------- */
+  .pillars{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid rgba(255,255,255,.18)}
+  .pillar{
+    display:grid;grid-template-columns:64px 1fr;gap:28px;
+    padding:34px 0;border-bottom:1px solid rgba(255,255,255,.18);
+  }
+  .pillar .pn{font-family:var(--display);font-weight:600;font-size:34px;color:var(--amber);line-height:1}
+  .pillar h3{font-size:23px;margin-bottom:12px}
+  .pillar p{font-size:16px;max-width:62ch}
+  .pillar .micro{
+    margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;
+  }
+  .chip{
+    font-family:var(--mono);font-size:11px;letter-spacing:.04em;
+    padding:6px 12px;border-radius:30px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#f0dccf;
+  }
+
+  /* ---------- funnel ---------- */
+  .funnel{display:grid;gap:14px;margin-top:10px}
+  .fstage{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:24px 26px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;
+    position:relative;
+  }
+  .fstage .fk{
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    padding:7px 12px;border-radius:8px;color:#fff;white-space:nowrap;align-self:start;
+  }
+  .fstage h3{font-size:18px;margin-bottom:7px;letter-spacing:-.01em}
+  .fstage p{font-size:14.5px;color:#4a3a35;max-width:64ch}
+  .fstage .obj{margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--plum);display:flex;flex-wrap:wrap;gap:14px}
+  .fstage .obj span{display:inline-flex;align-items:center;gap:6px}
+  .fstage .obj b{color:var(--magenta);font-weight:500}
+  .fline{width:55px;text-align:center}
+
+  /* ---------- audiences ---------- */
+  .auds{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .aud{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;position:relative;overflow:hidden}
+  .aud::before{content:"";position:absolute;top:0;left:0;right:0;height:4px}
+  .aud.a1::before{background:var(--magenta)}
+  .aud.a2::before{background:var(--amber)}
+  .aud.a3::before{background:var(--plum)}
+  .aud h3{font-size:18px;margin-bottom:6px}
+  .aud .who{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .aud p{font-size:14px;color:#4a3a35}
+  .aud ul{list-style:none;margin-top:14px;display:grid;gap:8px}
+  .aud li{font-size:13.5px;color:#3a2a25;padding-left:18px;position:relative}
+  .aud li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--magenta)}
+
+  /* ---------- content engine ---------- */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .ecard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+  .ecard .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--magenta);margin-bottom:12px}
+  .ecard h3{font-size:19px;margin-bottom:10px}
+  .ecard p{font-size:14.5px;color:#4a3a35}
+  .ecard ul{list-style:none;margin-top:14px;display:grid;gap:9px}
+  .ecard li{font-size:13.5px;color:#3a2a25;padding-left:20px;position:relative}
+  .ecard li::before{content:"→";position:absolute;left:0;color:var(--amber);font-weight:700}
+
+  /* ---------- timeline ---------- */
+  .phases{display:grid;gap:0;border-left:2px solid var(--amber);margin-left:8px}
+  .phase{padding:0 0 38px 32px;position:relative}
+  .phase:last-child{padding-bottom:0}
+  .phase::before{
+    content:"";position:absolute;left:-9px;top:4px;width:16px;height:16px;border-radius:50%;
+    background:var(--paper);border:3px solid var(--magenta);
+  }
+  .phase .pk{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--magenta);text-transform:uppercase}
+  .phase h3{font-size:20px;margin:8px 0 8px}
+  .phase p{font-size:15px;color:#4a3a35;max-width:62ch}
+
+  /* ---------- KPI ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .kpi{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:26px}
+  .kpi .kn{font-family:var(--display);font-weight:600;font-size:30px;color:var(--amber);letter-spacing:-.02em}
+  .kpi .kl{margin-top:10px;font-size:14px;color:#e9d8d0}
+  .kpi .ks{margin-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:#c9aeb9;text-transform:uppercase}
+
+  /* ---------- close ---------- */
+  .close{padding:96px 0 110px;text-align:left}
+  .close h2{font-size:clamp(30px,4.6vw,52px);max-width:18ch;margin-bottom:24px}
+  .close .lead{max-width:58ch;color:#3a2a25}
+  .sign{
+    margin-top:54px;padding-top:26px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:flex-end;
+  }
+  .sign .y{font-family:var(--display);font-weight:900;font-size:30px;color:var(--magenta);letter-spacing:-.04em}
+  .sign .note{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;text-align:right}
+
+  /* ---------- entregáveis mês 1 ---------- */
+  .deliver{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+  .ditem{
+    background:#fff;border:1px solid var(--line);border-radius:18px;
+    padding:30px 30px 28px;position:relative;overflow:hidden;
+    transition:transform .3s ease,box-shadow .3s ease;
+  }
+  .ditem:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(91,24,64,.4)}
+  .ditem .top{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:16px}
+  .ditem .dn{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--amber);font-weight:500}
+  .ditem h3{font-size:21px;color:var(--magenta);letter-spacing:-.01em}
+  .ditem .desc{font-size:14.5px;color:#4a3a35;margin-bottom:18px}
+  .ditem .out{list-style:none;display:grid;gap:9px;padding-top:16px;border-top:1px dashed var(--line)}
+  .ditem .out li{font-size:13px;color:#3a2a25;padding-left:22px;position:relative;line-height:1.45}
+  .ditem .out li::before{
+    content:"✓";position:absolute;left:0;top:0;color:var(--magenta);font-size:12px;font-weight:700;
+  }
+  .deliver-note{
+    margin-top:24px;font-size:14px;color:var(--muted);font-family:var(--mono);
+    letter-spacing:.02em;display:flex;align-items:center;gap:10px;
+  }
+  .deliver-note::before{content:"";width:28px;height:1px;background:var(--amber)}
+
+  /* ---------- investimento ---------- */
+  .invest{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+  .tier{
+    border:1px solid var(--line);border-radius:20px;padding:32px 28px;
+    background:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden;
+  }
+  .tier .ph{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .tier .price{
+    font-family:var(--display);font-weight:600;font-size:40px;letter-spacing:-.03em;
+    color:var(--magenta);margin:14px 0 6px;line-height:1;
+  }
+  .tier .price small{font-size:15px;font-weight:400;color:var(--muted);font-family:var(--body)}
+  .tier .pdesc{font-size:14px;color:#4a3a35;margin:14px 0 18px;flex-grow:0}
+  .tier .inc{list-style:none;display:grid;gap:10px;margin-top:6px;padding-top:18px;border-top:1px solid var(--line)}
+  .tier .inc li{font-size:13.5px;color:#3a2a25;padding-left:22px;position:relative;line-height:1.45}
+  .tier .inc li::before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
+  .tier.feature{
+    background:linear-gradient(180deg,#fff,var(--cream));
+    border-color:var(--amber);
+    box-shadow:0 24px 50px -30px rgba(212,20,90,.45);
+  }
+  .tier.feature::before{
+    content:"Fase de tração";position:absolute;top:18px;right:-34px;
+    background:var(--magenta);color:#fff;font-family:var(--mono);font-size:10px;
+    letter-spacing:.1em;text-transform:uppercase;padding:5px 40px;transform:rotate(45deg);
+  }
+  .tier.open .price{color:var(--plum)}
+  .invest-foot{
+    margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:24px 28px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;
+  }
+  .invest-foot .big{font-family:var(--display);font-weight:600;font-size:30px;color:var(--magenta);white-space:nowrap;letter-spacing:-.02em}
+  .invest-foot p{font-size:14.5px;color:#4a3a35;margin:0}
+
+  /* ---------- próximos passos ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;margin-top:10px}
+  .step{padding:36px 30px;position:relative}
+  .step:not(:last-child)::after{
+    content:"";position:absolute;right:0;top:36px;bottom:36px;width:1px;
+    background:linear-gradient(180deg,transparent,var(--line),transparent);
+  }
+  .step .sn{
+    font-family:var(--display);font-weight:600;font-size:46px;color:var(--amber);
+    line-height:1;letter-spacing:-.03em;
+  }
+  .step h3{font-size:21px;color:var(--magenta);margin:14px 0 12px;letter-spacing:-.01em}
+  .step p{font-size:15px;color:#4a3a35;max-width:34ch}
+  .step .when{
+    margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);display:inline-block;
+    padding:5px 12px;border:1px solid var(--line);border-radius:30px;
+  }
+
+  /* ---------- antes / depois ---------- */
+  .shift{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:stretch;margin-top:8px}
+  .shift-col{padding:34px 36px;position:relative}
+  .shift-col.before{background:linear-gradient(180deg,#f6efe9,#f0e7df);border-radius:18px 0 0 18px}
+  .shift-col.after{background:linear-gradient(180deg,#fff6ec,#fdeede);border-radius:0 18px 18px 0;border:1px solid var(--amber);border-left:none}
+  .shift-col.before{border:1px solid var(--line);border-right:none}
+  .shift-label{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:22px;font-weight:500}
+  .shift-col.before .shift-label{color:var(--muted)}
+  .shift-col.after .shift-label{color:var(--magenta)}
+  .shift-list{list-style:none;display:grid;gap:16px}
+  .shift-list li{font-size:14.5px;line-height:1.45;padding-left:28px;position:relative}
+  .shift-col.before li{color:#7a6a62}
+  .shift-col.after li{color:#2c1d22;font-weight:500}
+  .shift-col.before li::before{
+    content:"";position:absolute;left:4px;top:8px;width:8px;height:2px;background:#b3a299;border-radius:2px;
+  }
+  .shift-col.after li::before{
+    content:"✓";position:absolute;left:0;top:-1px;color:var(--magenta);font-weight:700;font-size:15px;
+  }
+  .shift-arrow{
+    display:flex;align-items:center;justify-content:center;padding:0 4px;
+    position:relative;z-index:2;
+  }
+  .shift-arrow span{
+    width:54px;height:54px;border-radius:50%;background:var(--magenta);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;
+    box-shadow:0 12px 30px -10px rgba(212,20,90,.6);
+  }
+
+  /* ---------- estratégia 4 fases ---------- */
+  .fases4{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:8px;counter-reset:fz}
+  .fz{
+    padding:32px 26px 30px;position:relative;border-right:1px solid var(--line);
+  }
+  .fz:first-child{padding-left:0}
+  .fz:last-child{border-right:none;padding-right:0}
+  .fz .fzbar{height:4px;border-radius:3px;margin-bottom:22px}
+  .fz:nth-child(1) .fzbar{background:var(--amber);width:25%}
+  .fz:nth-child(2) .fzbar{background:linear-gradient(90deg,var(--amber),var(--magenta));width:50%}
+  .fz:nth-child(3) .fzbar{background:linear-gradient(90deg,var(--magenta),var(--magenta));width:75%}
+  .fz:nth-child(4) .fzbar{background:linear-gradient(90deg,var(--magenta),var(--plum));width:100%}
+  .fz .fznum{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .fz h3{font-size:18px;color:var(--magenta);margin:8px 0 12px;letter-spacing:-.01em;line-height:1.15}
+  .fz p{font-size:14px;color:#4a3a35;line-height:1.5}
+  .fz .when{
+    margin-top:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--plum);
+  }
+
+  /* ---------- responsive add ---------- */
+  @media(max-width:860px){
+    .shift{grid-template-columns:1fr;gap:14px}
+    .shift-col.before,.shift-col.after{border-radius:16px;border:1px solid var(--line)}
+    .shift-col.after{border-color:var(--amber)}
+    .shift-arrow{transform:rotate(90deg);margin:-4px 0}
+    .fases4{grid-template-columns:1fr 1fr;gap:24px 20px}
+    .fz{border-right:none;padding:0!important}
+  }
+  @media(max-width:520px){
+    .fases4{grid-template-columns:1fr}
+  }
+
+  /* ---------- responsive ---------- */
+  @media(max-width:860px){
+    .deliver{grid-template-columns:1fr}
+    .invest{grid-template-columns:1fr}
+    .tier.feature::before{display:none}
+    .steps{grid-template-columns:1fr;gap:8px}
+    .step:not(:last-child)::after{display:none}
+    .step{border:1px solid var(--line);border-radius:16px}
+    .invest-foot{grid-template-columns:1fr;gap:12px}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(2){border-right:none}
+    .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
+    .diag{grid-template-columns:1fr}
+    .auds{grid-template-columns:1fr}
+    .grid2{grid-template-columns:1fr}
+    .kpis{grid-template-columns:1fr}
+    .vrow{grid-template-columns:110px 1fr 70px;gap:12px}
+    .fstage{grid-template-columns:1fr}
+  }
+  @media(max-width:520px){
+    .stats{grid-template-columns:1fr}
+    .stat{border-right:none;border-bottom:1px solid var(--line)}
+    .stat:last-child{border-bottom:none}
+    .docmeta{gap:20px}
+    .pillar{grid-template-columns:1fr;gap:10px}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.in{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="brandmark">
+      <span class="y">Y</span>
+      <span class="n">Megassabor &nbsp;·&nbsp; Proposta de Posicionamento</span>
+    </div>
+    <span class="eyebrow">Plano estratégico de marca e tráfego &nbsp;/&nbsp; 2026</span>
+    <h1>A marca já produz há 15 anos. Falta <em>ocupar o espaço</em> que ela merece na cabeça do confeiteiro.</h1>
+    <p class="lead">Não falta qualidade. Falta presença. O método a seguir transforma uma indústria conhecida pelos clientes atuais em referência buscada por quem ainda nem comprou.</p>
+    <div class="docmeta">
+      <div>Escopo<strong>Posicionamento + Tráfego pago</strong></div>
+      <div>Modelo de negócio<strong>Indústria de insumos B2B</strong></div>
+      <div>Canal central<strong>Instagram + Meta Ads</strong></div>
+      <div>Horizonte<strong>Plano de 6 meses</strong></div>
+    </div>
+  </div>
+</header>
+
+<!-- MERCADO -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">01 — O mercado</span>
+      <h2>O setor está crescendo. A concorrência está investindo. O orgânico parado é uma posição que custa caro.</h2>
+      <p class="sub">Um dos segmentos mais aquecidos da indústria de alimentos, com entrada constante de novos profissionais que ainda vão escolher de quem comprar.</p>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat">
+        <div class="num">R$ 26 bi</div>
+        <div class="lbl">movimentados ao ano pela confeitaria no Brasil, cerca de 12% da indústria alimentícia nacional</div>
+        <div class="src">ABICAB</div>
+      </div>
+      <div class="stat">
+        <div class="num">+75 mil</div>
+        <div class="lbl">novos negócios de panificação e confeitaria abertos só em 2025, alta de 26% sobre 2024</div>
+        <div class="src">Sebrae / Receita Federal</div>
+      </div>
+      <div class="stat">
+        <div class="num">89,6%</div>
+        <div class="lbl">desses novos negócios são MEIs, o confeiteiro autônomo que decide sozinho a compra</div>
+        <div class="src">Sebrae</div>
+      </div>
+      <div class="stat">
+        <div class="num">3,4% a.a.</div>
+        <div class="lbl">de crescimento projetado para o mercado brasileiro de confeitos até 2033</div>
+        <div class="src">IMARC Group</div>
+      </div>
+    </div>
+
+    <div class="prose narrow reveal" style="margin-top:46px">
+      <p>O que mais importa não é o tamanho do mercado. É a renovação: mais de 75 mil novos confeiteiros por ano, sem fornecedor fixo, decidindo de quem comprar pela primeira vez. Quase 90% pesquisam sozinhos, pelo celular, e decidem com o olho.</p>
+      <p class="pullquote">O mercado não espera. Ele é dividido agora, todo mês, entre as marcas que aparecem.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNÓSTICO -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">02 — Diagnóstico</span>
+      <h2>O perfil já faz quase tudo certo. Só não está sendo entregue para gente nova.</h2>
+      <p class="sub">O Instagram mostra conteúdo maduro: receitas, dicas, linha clara, identidade consistente. O problema não é o que se produz, é o alcance. Tudo gira dentro de quem já conhece a marca.</p>
+    </div>
+
+    <div class="diag reveal">
+      <div class="dcard">
+        <span class="tag">Ponto forte</span>
+        <h3>Conteúdo de valor já existe</h3>
+        <p>Receitas, dicas, calendário sazonal. Material que educa e gera autoridade. A matéria-prima do posicionamento já existe.</p>
+        <div class="metric">Estoque de conteúdo: maduro</div>
+      </div>
+      <div class="dcard">
+        <span class="tag">Ponto cego</span>
+        <h3>Distribuição parada no orgânico</h3>
+        <p>O orgânico hoje entrega só 5% a 10% dos seguidores. Sem mídia, o melhor conteúdo fala apenas com quem já segue.</p>
+        <div class="metric">Alcance orgânico: 5%–10% da base</div>
+      </div>
+      <div class="dcard">
+        <span class="tag">Ponto cego</span>
+        <h3>Base pequena para o porte</h3>
+        <p>15 anos de mercado e linha completa, com 17,7 mil seguidores. O concorrente direto está em outra ordem de grandeza. O teto é de presença, não de produto.</p>
+        <div class="metric">17,7 mil seguidores hoje</div>
+      </div>
+      <div class="dcard">
+        <span class="tag">Oportunidade</span>
+        <h3>Conversão de venda subutilizada</h3>
+        <p>Link de loja na bio, destaque de parceiros. A estrutura de venda existe, mas não há tráfego dirigido alimentando ela.</p>
+        <div class="metric">Funil montado, sem fluxo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE VAI MUDAR -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">03 — O que vai mudar</span>
+      <h2>De marca parada e mensagem confusa para presença clara que gera lead.</h2>
+      <p class="sub">O salto não é estético. É de posição: sair do silêncio e da comunicação genérica para uma marca que diz o que vende e atrai quem compra.</p>
+    </div>
+
+    <div class="shift reveal">
+      <div class="shift-col before">
+        <div class="shift-label">Antes</div>
+        <ul class="shift-list">
+          <li>Ausência de comunicação desde 2024</li>
+          <li>Mensagem confusa sobre o que a Mega vende</li>
+          <li>Presença digital sem posicionamento de qualidade</li>
+          <li>Sem estratégia de tráfego pago</li>
+          <li>Leads chegando ao acaso, ou não chegando</li>
+        </ul>
+      </div>
+      <div class="shift-arrow"><span>&rarr;</span></div>
+      <div class="shift-col after">
+        <div class="shift-label">Depois</div>
+        <ul class="shift-list">
+          <li>Volta comunicativa e intencional da marca</li>
+          <li>Posicionamento claro em qualidade e seleção</li>
+          <li>Conexão com empreendedores e pequenas confeitarias</li>
+          <li>Tráfego pago entregando leads qualificados</li>
+          <li>Presença digital consistente e propositiva</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISTÂNCIA COMPETITIVA -->
+<section>
+  <div class="wrap">
+    <div class="sec-head narrow reveal">
+      <span class="eyebrow">04 — A distância competitiva</span>
+      <h2>A diferença não é de qualidade. É de quantos confeiteiros já ouviram falar.</h2>
+      <p class="sub">A Mavalério ocupa sozinha o lugar de marca parceira do confeiteiro. Não por produto melhor, mas por ter construído presença antes. Esse lugar não tem dono permanente.</p>
+    </div>
+
+    <div class="versus reveal">
+      <div class="vrow">
+        <div class="vname">Mavalério<small>Referência de nicho B2B</small></div>
+        <div class="vtrack"><div class="vfill" style="width:100%;background:linear-gradient(90deg,#5b1840,#d4145a)"></div></div>
+        <div class="vval">335 mil</div>
+      </div>
+      <div class="vrow">
+        <div class="vname">Megassabor<small>Mesma categoria, produto comparável</small></div>
+        <div class="vtrack"><div class="vfill" style="width:5.3%;background:var(--amber)"></div></div>
+        <div class="vval">17,7 mil</div>
+      </div>
+    </div>
+
+    <div class="prose narrow reveal" style="margin-top:40px">
+      <p>O gráfico é a oportunidade, não a sentença. A líder já provou que existe demanda enorme por uma marca de insumos que fala direto com o confeiteiro. A Megassabor não precisa criar o desejo, só entrar no campo onde ele já existe, com voz própria.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTODO -->
+<section class="dark">
+  <div class="wrap">
+    <div class="sec-head narrow reveal">
+      <span class="eyebrow">05 — O método</span>
+      <h2>Quatro camadas que transformam conteúdo bonito em demanda previsível.</h2>
+      <p class="sub" style="color:#c9aeb9">Não é fazer mais posts. É operar marca e mídia como um sistema só, onde cada peça tem função dentro de um funil que termina em pedido.</p>
+    </div>
+
+    <div class="pillars reveal">
+      <div class="pillar">
+        <div class="pn">01</div>
+        <div>
+          <h3>Posicionamento de marca</h3>
+          <p>Uma frase que o mercado reconheça: a indústria que faz o confeiteiro render mais e vender mais. Tom de voz, pilares de conteúdo e padrão visual da linha, todos reforçando a mesma ideia.</p>
+          <div class="micro">
+            <span class="chip">território de marca</span>
+            <span class="chip">tom de voz</span>
+            <span class="chip">pilares de conteúdo</span>
+            <span class="chip">padrão visual da linha</span>
+          </div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pn">02</div>
+        <div>
+          <h3>Conteúdo com função de funil</h3>
+          <p>Cada formato ganha um papel: atrair quem é novo, provar resultado com receita, converter quem já conhece a marca. O acervo que já existe é reorganizado por estágio, não por tema.</p>
+          <div class="micro">
+            <span class="chip">topo: alcance</span>
+            <span class="chip">meio: prova</span>
+            <span class="chip">fundo: oferta</span>
+            <span class="chip">reaproveitamento do acervo</span>
+          </div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pn">03</div>
+        <div>
+          <h3>Tráfego pago como distribuição</h3>
+          <p>Meta Ads como distribuição estruturada: campanhas por objetivo, públicos por comportamento, criativos testados e remarketing fechando o ciclo. O melhor conteúdo chega a quem ainda não segue.</p>
+          <div class="micro">
+            <span class="chip">objetivo por campanha</span>
+            <span class="chip">públicos por comportamento</span>
+            <span class="chip">teste de criativo</span>
+            <span class="chip">remarketing</span>
+          </div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pn">04</div>
+        <div>
+          <h3>Medição que liga mídia a venda</h3>
+          <p>Pixel e rastreamento enxergando o caminho inteiro, do anúncio ao pedido. A verba é realocada pelo que gera venda, não pelo que gera curtida.</p>
+          <div class="micro">
+            <span class="chip">pixel + CAPI</span>
+            <span class="chip">custo por resultado</span>
+            <span class="chip">verba realocável</span>
+            <span class="chip">relatório de retorno</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNIL -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">06 — A arquitetura de tráfego</span>
+      <h2>Três estágios, três objetivos, três tipos de anúncio. Nenhum verba desperdiçada em "alcance" sem destino.</h2>
+      <p class="sub">A maioria das campanhas queima verba por misturar tudo num objetivo só. Aqui, cada estágio tem objetivo, criativo e métrica próprios.</p>
+    </div>
+
+    <div class="funnel reveal">
+      <div class="fstage">
+        <span class="fk" style="background:var(--amber);color:#3a221c">Topo · Descoberta</span>
+        <div>
+          <h3>Apresentar a marca para o confeiteiro que nunca comprou</h3>
+          <p>Vídeos curtos de receita com o produto em ação. Objetivo de alcance, mira ampla. O trabalho é parar o scroll e plantar o nome.</p>
+          <div class="obj">
+            <span>objetivo: <b>reconhecimento / vídeo</b></span>
+            <span>métrica: <b>hook rate, custo por mil</b></span>
+            <span>criativo: <b>receita em 15s</b></span>
+          </div>
+        </div>
+      </div>
+      <div class="fstage">
+        <span class="fk" style="background:var(--magenta)">Meio · Consideração</span>
+        <div>
+          <h3>Provar rendimento e resultado para quem já viu a marca</h3>
+          <p>Prova de rendimento, comparativo de custo, depoimento. Para quem já assistiu ao topo. Aqui se constrói confiança técnica.</p>
+          <div class="obj">
+            <span>objetivo: <b>engajamento / tráfego</b></span>
+            <span>métrica: <b>custo por visita ao perfil</b></span>
+            <span>criativo: <b>prova de rendimento</b></span>
+          </div>
+        </div>
+      </div>
+      <div class="fstage">
+        <span class="fk" style="background:var(--plum)">Fundo · Conversão</span>
+        <div>
+          <h3>Levar ao pedido quem já reconhece e confia</h3>
+          <p>Oferta direta e condição de primeira compra, sobre quem já conhece a marca. Remarketing de quem clicou ou engajou. Público quente, custo baixo.</p>
+          <div class="obj">
+            <span>objetivo: <b>conversão / mensagem</b></span>
+            <span>métrica: <b>custo por pedido</b></span>
+            <span>criativo: <b>oferta + linha</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose narrow reveal" style="margin-top:36px">
+      <p>O topo abastece o meio, o meio abastece o fundo. Quanto mais tempo roda, mais barata fica a conversão, porque o público quente só cresce.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PÚBLICOS -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">07 — Os públicos</span>
+      <h2>A Megassabor vende para três pessoas diferentes. Cada uma recebe uma mensagem própria.</h2>
+      <p class="sub">Tratar todo mundo como confeiteiro encarece a mídia. São três perfis com motivações distintas, e cada um recebe o argumento certo.</p>
+    </div>
+
+    <div class="auds reveal">
+      <div class="aud a1">
+        <h3>O confeiteiro de renda</h3>
+        <div class="who">Quem vive da confeitaria</div>
+        <p>Vende bolo e doce. Decide pela margem: rendimento e custo por receita. Compra recorrente, maior valor no tempo.</p>
+        <ul>
+          <li>Argumento: rende mais, custa menos por porção</li>
+          <li>Gatilho: prova de custo e resultado</li>
+          <li>Públicos de empreendedorismo gastronômico</li>
+        </ul>
+      </div>
+      <div class="aud a2">
+        <h3>O entrante novo</h3>
+        <div class="who">Os +75 mil que chegam por ano</div>
+        <p>Começou agora, busca tudo no celular, sem fornecedor fixo. Maior fatia de oportunidade e a mais barata de conquistar.</p>
+        <ul>
+          <li>Argumento: a marca que ensina e acompanha</li>
+          <li>Gatilho: receita e dica que resolvem</li>
+          <li>Públicos amplos, lookalike da base atual</li>
+        </ul>
+      </div>
+      <div class="aud a3">
+        <h3>O revendedor e parceiro</h3>
+        <div class="who">Lojas e distribuidores</div>
+        <p>Compra em volume para revender. Decide por giro. O destaque Mega Parceiros vira porta de entrada para tráfego B2B.</p>
+        <ul>
+          <li>Argumento: produto que gira na prateleira</li>
+          <li>Gatilho: demanda criada pela marca forte</li>
+          <li>Campanha de mensagem e geração de lead</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOTOR DE CONTEÚDO -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">08 — O motor de conteúdo</span>
+      <h2>O que a Megassabor já faz vira combustível. O que falta entra para fechar o funil.</h2>
+      <p class="sub">Metade do conteúdo já está em pé. O plano reorganiza o que existe e adiciona o que falta para virar pedido.</p>
+    </div>
+
+    <div class="grid2 reveal">
+      <div class="ecard">
+        <div class="k">Manter e potencializar</div>
+        <h3>O acervo que já performa</h3>
+        <p>Receitas, dicas e sazonalidade viram criativo de topo e meio, distribuídos com mídia em vez de morrer no orgânico.</p>
+        <ul>
+          <li>Receita em vídeo curto como criativo de alcance</li>
+          <li>Dica técnica como prova de autoridade</li>
+          <li>Sazonalidade ligada a campanha de venda</li>
+        </ul>
+      </div>
+      <div class="ecard">
+        <div class="k">Adicionar ao mix</div>
+        <h3>O que falta para converter</h3>
+        <p>O fundo de funil que hoje quase não aparece: prova de rendimento, depoimento, oferta clara. É o que move de achei legal para vou comprar.</p>
+        <ul>
+          <li>Prova de rendimento da pasta concentrada</li>
+          <li>Custo por porção com o produto</li>
+          <li>Depoimento de confeiteiro que vende</li>
+          <li>Oferta de primeira compra e revenda</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTRATÉGIA EM 4 FASES -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">09 — A estratégia em 4 fases</span>
+      <h2>A lógica do plano, do reposicionamento à operação completa.</h2>
+      <p class="sub">Antes do calendário, a direção. Cada fase resolve uma pergunta e só abre a próxima quando a anterior entrega resposta.</p>
+    </div>
+
+    <div class="fases4 reveal">
+      <div class="fz">
+        <div class="fzbar"></div>
+        <div class="fznum">Fase 1</div>
+        <h3>Reposicionamento</h3>
+        <p>Narrativa clara da volta. Não é voltar porque sumiu, é voltar focado em qualidade para quem entende. Posts estratégicos comunicam a nova postura.</p>
+        <div class="when">Mês 1</div>
+      </div>
+      <div class="fz">
+        <div class="fzbar"></div>
+        <div class="fznum">Fase 2</div>
+        <h3>Tráfego inicial</h3>
+        <p>Mídia entra no segundo mês para trazer gente certa, empreendedores e pequenas confeitarias buscando qualidade, e testar mensagem com dado real.</p>
+        <div class="when">Mês 2</div>
+      </div>
+      <div class="fz">
+        <div class="fzbar"></div>
+        <div class="fznum">Fase 3</div>
+        <h3>Ajuste e otimização</h3>
+        <p>Tráfego rodando enquanto se afina a mensagem e o criativo pela performance. Qual público converte, qual mensagem funciona, ajustado na prática.</p>
+        <div class="when">Meses 2 a 5</div>
+      </div>
+      <div class="fz">
+        <div class="fzbar"></div>
+        <div class="fznum">Fase 4</div>
+        <h3>Solução completa</h3>
+        <p>Com retorno comprovado, a estratégia completa: conteúdo planejado, calendário, tráfego otimizado e fluxo sustentável de leads qualificados.</p>
+        <div class="when">Mês 6 em diante</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section>
+  <div class="wrap">
+    <div class="sec-head narrow reveal">
+      <span class="eyebrow">10 — Execução em 6 meses</span>
+      <h2>As mesmas fases, agora no calendário mês a mês.</h2>
+      <p class="sub">A direção vira cronograma. Cada etapa fica mais eficiente que a anterior, porque trabalha sobre o que a etapa passada construiu.</p>
+    </div>
+
+    <div class="phases reveal">
+      <div class="phase">
+        <div class="pk">Mês 1 — Fundação</div>
+        <h3>Posicionamento e estrutura técnica</h3>
+        <p>Território de marca, tom de voz, padrão visual, pixel e públicos. A base que torna tudo mensurável.</p>
+      </div>
+      <div class="phase">
+        <div class="pk">Mês 2 e 3 — Aquecimento</div>
+        <h3>Topo e meio no ar, em teste</h3>
+        <p>Campanhas de topo e meio no ar, teste de criativos e construção do público quente. O custo de aquisição se desenha com dado real.</p>
+      </div>
+      <div class="phase">
+        <div class="pk">Mês 4 e 5 — Conversão</div>
+        <h3>Fundo de funil e venda</h3>
+        <p>Com público quente formado, entram as campanhas de venda. A operação mede custo por pedido e realoca verba para o que converte.</p>
+      </div>
+      <div class="phase">
+        <div class="pk">Mês 6 — Escala</div>
+        <h3>Amplificar o que provou retorno</h3>
+        <p>O que performa recebe mais verba, o que não performa é cortado. Crescimento previsível, com relatório ligando cada real a pedido.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KPIs -->
+<section class="dark">
+  <div class="wrap">
+    <div class="sec-head narrow reveal">
+      <span class="eyebrow">11 — Como o sucesso é medido</span>
+      <h2>Os indicadores que separam mídia que vende de post que só agrada.</h2>
+      <p class="sub" style="color:#c9aeb9">Métricas de negócio, não de vaidade. Revisadas mês a mês. É assim que a verba se justifica.</p>
+    </div>
+
+    <div class="kpis reveal">
+      <div class="kpi">
+        <div class="kn">CPM &amp; Hook</div>
+        <div class="kl">Custo por mil e taxa de retenção nos 3 primeiros segundos do vídeo, leitura da eficiência do topo.</div>
+        <div class="ks">Camada de descoberta</div>
+      </div>
+      <div class="kpi">
+        <div class="kn">CPV perfil</div>
+        <div class="kl">Custo por visita ao perfil e à loja, mede se o meio do funil está movendo o público.</div>
+        <div class="ks">Camada de consideração</div>
+      </div>
+      <div class="kpi">
+        <div class="kn">CPA</div>
+        <div class="kl">Custo por pedido ou conversa qualificada, o número que decide para onde a verba vai.</div>
+        <div class="ks">Camada de venda</div>
+      </div>
+      <div class="kpi">
+        <div class="kn">Base</div>
+        <div class="kl">Crescimento de seguidores qualificados, sinal de que a marca está ocupando espaço novo.</div>
+        <div class="ks">Posicionamento</div>
+      </div>
+      <div class="kpi">
+        <div class="kn">Público quente</div>
+        <div class="kl">Tamanho do remarketing acumulado, o ativo que barateia a conversão com o tempo.</div>
+        <div class="ks">Eficiência composta</div>
+      </div>
+      <div class="kpi">
+        <div class="kn">Retorno</div>
+        <div class="kl">Relação entre verba investida e pedido gerado, consolidada no relatório mensal.</div>
+        <div class="ks">Resultado de negócio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENTREGÁVEIS MÊS 1 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">12 — O que entra no mês 1</span>
+      <h2>O primeiro mês não vende. Constrói a base que faz todo o resto vender.</h2>
+      <p class="sub">Antes da mídia entrar, a casa precisa estar arrumada. Quatro entregáveis, cada um com resultado concreto.</p>
+    </div>
+
+    <div class="deliver reveal">
+      <div class="ditem">
+        <div class="top">
+          <h3>Reposicionamento</h3>
+          <span class="dn">01</span>
+        </div>
+        <p class="desc">A narrativa clara da volta, em torno de qualidade e rendimento. Tom definido para toda comunicação.</p>
+        <ul class="out">
+          <li>Território de marca em uma frase</li>
+          <li>Guia de tom de voz</li>
+          <li>Resumo executivo da estratégia</li>
+        </ul>
+      </div>
+
+      <div class="ditem">
+        <div class="top">
+          <h3>Posts de retorno</h3>
+          <span class="dn">02</span>
+        </div>
+        <p class="desc">Quatro posts que anunciam a fase nova e preparam o terreno para o tráfego. Cada um com objetivo próprio.</p>
+        <ul class="out">
+          <li>Post de anúncio da nova fase da marca</li>
+          <li>Post de autoridade técnica</li>
+          <li>Post de prova com receita</li>
+          <li>Post de convite à venda</li>
+        </ul>
+      </div>
+
+      <div class="ditem">
+        <div class="top">
+          <h3>Gestão de publicação</h3>
+          <span class="dn">03</span>
+        </div>
+        <p class="desc">Calendário na ordem e no ritmo certos. Timing, frequência e suporte na aprovação.</p>
+        <ul class="out">
+          <li>Calendário do mês por função</li>
+          <li>Melhores horários e frequência</li>
+          <li>Aprovação e revisão de cada peça</li>
+        </ul>
+      </div>
+
+      <div class="ditem">
+        <div class="top">
+          <h3>Preparação para tráfego</h3>
+          <span class="dn">04</span>
+        </div>
+        <p class="desc">A estrutura que torna o tráfego mensurável desde o primeiro clique. Página de destino, pixel e públicos prontos.</p>
+        <ul class="out">
+          <li>Página de destino definida</li>
+          <li>Pixel e rastreamento configurados</li>
+          <li>Públicos prontos para o mês 2</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="deliver-note reveal">Mês 1 é fundação: marca pronta e estrutura instalada, não venda imediata.</div>
+  </div>
+</section>
+
+<!-- INVESTIMENTO -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">13 — Investimento</span>
+      <h2>A estrutura é progressiva. Começa enxuto, testa, e escala quando o retorno aparece.</h2>
+      <p class="sub">Sem comprometer verba grande antes da prova. Cada fase abre a próxima quando os números justificam.</p>
+    </div>
+
+    <div class="invest reveal">
+      <div class="tier open">
+        <span class="ph">Mês 1 · Fundação</span>
+        <div class="price">R$ 1.800<small> / único</small></div>
+        <p class="pdesc">A base antes da mídia entrar. Entrada única do projeto.</p>
+        <ul class="inc">
+          <li>Reposicionamento completo da marca</li>
+          <li>4 posts estratégicos de retorno</li>
+          <li>Gestão e calendário de publicação</li>
+          <li>Preparação técnica para tráfego</li>
+        </ul>
+      </div>
+
+      <div class="tier feature">
+        <span class="ph">Meses 2 a 5 · Operação</span>
+        <div class="price">R$ 3.000<small> / mês</small></div>
+        <p class="pdesc">Operação rodando: gestão mais verba de mídia, com otimização e relatório.</p>
+        <ul class="inc">
+          <li>Taxa de serviço de gestão de tráfego</li>
+          <li>Investimento em mídia paga incluído</li>
+          <li>Campanhas de topo, meio e fundo</li>
+          <li>Otimização e relatório mensal</li>
+        </ul>
+      </div>
+
+      <div class="tier open">
+        <span class="ph">Mês 6 em diante · Escala</span>
+        <div class="price">A definir</div>
+        <p class="pdesc">Com retorno comprovado, a estrutura completa é dimensionada conforme conversarmos.</p>
+        <ul class="inc">
+          <li>Conteúdo e tráfego completos</li>
+          <li>Escala sobre o que provou retorno</li>
+          <li>Plano dimensionado pelos resultados</li>
+          <li>Condição com base em dados reais</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="invest-foot reveal">
+      <div class="big">R$ 1.800 → R$ 3.000/mês</div>
+      <p>A partir do mês 2, o valor já contempla gestão e mídia juntas, sem custo de tráfego escondido. A escala do mês 6 nasce do retorno, não de promessa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRÓXIMOS PASSOS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">14 — Próximos passos</span>
+      <h2>Três movimentos separam a Megassabor de hoje da operação rodando.</h2>
+      <p class="sub">Sequência direta: alinhar o cenário, executar a fundação, acompanhar o que a mídia traz.</p>
+    </div>
+
+    <div class="steps reveal">
+      <div class="step">
+        <div class="sn">1</div>
+        <h3>Conversa estratégica</h3>
+        <p>Onde a marca vende hoje, qual o ticket médio e o faturamento que se busca com o movimento.</p>
+        <span class="when">Ponto de partida</span>
+      </div>
+      <div class="step">
+        <div class="sn">2</div>
+        <h3>Começa a execução</h3>
+        <p>O mês 1 entra com reposicionamento e posts, deixando a marca pronta para o tráfego.</p>
+        <span class="when">Mês 1</span>
+      </div>
+      <div class="step">
+        <div class="sn">3</div>
+        <h3>Acompanhamento contínuo</h3>
+        <p>Resultados acompanhados de perto e operação ajustada conforme o dado real chega.</p>
+        <span class="when">Mês 2 em diante</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FECHAMENTO -->
+<section class="close">
+  <div class="wrap narrow reveal">
+    <span class="eyebrow">Síntese</span>
+    <h2 style="margin-top:18px">A Megassabor não precisa virar outra marca. Precisa ser vista pela marca que já é.</h2>
+    <p class="lead">Produto pronto, tradição construída, conteúdo existindo. O que falta é distribuição com método: posicionamento que define o lugar, tráfego que o entrega para gente nova, medição que prova o retorno. Presença vira participação de mercado. Ausência vira espaço entregue ao concorrente.</p>
+    <div class="sign">
+      <span class="y">Y</span>
+      <div class="note">Megassabor<br>Proposta de posicionamento &amp; tráfego · 2026</div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
